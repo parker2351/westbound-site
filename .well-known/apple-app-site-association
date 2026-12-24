@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["B2DU97BZ75.com.Kaleb.Westbound"],
+        "components": [
+          { "/": "/add", "comment": "Friend invites. The code is after the #, which iPhone passes to the app." },
+          { "/": "/add/" }
+        ]
+      }
+    ]
+  }
+}
