@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#FBF7EE">
+<meta name="theme-color" content="#2E4A3A">
 <title>Roadmap · Westbound</title>
 <meta name="description" content="Where the Westbound iPhone app stands today, and what's coming next.">
 <link rel="canonical" href="https://westbound.app/roadmap/">
@@ -18,460 +18,227 @@
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <style>
-  /* Westbound public roadmap. Palette: app Theme + the locked Summit 01 gold/teal.
-     Fonts are self-hosted (SIL Open Font License, see /assets/OFL-*.txt) so the
-     page makes no third-party requests. */
+  /* Westbound public roadmap: a drive into the mountains, drawn like the app's stickers
+     (ink outlines, flat pine, gold, rust and blue). Fonts are self-hosted (SIL Open Font
+     License, see /assets/OFL-*.txt) so the page makes no third-party requests.
+     To update it, see "The roadmap page" in README.md. */
   @font-face{font-family:"Alfa Slab One";src:url("/assets/alfa-slab-one-latin.woff2") format("woff2");font-display:swap;}
   @font-face{font-family:"Zilla Slab";font-weight:700;src:url("/assets/zilla-slab-700-latin.woff2") format("woff2");font-display:swap;}
   @font-face{font-family:"Work Sans";font-weight:400 700;src:url("/assets/work-sans-latin.woff2") format("woff2");font-display:swap;}
-  @font-face{font-family:"Space Mono";font-weight:400;src:url("/assets/space-mono-400-latin.woff2") format("woff2");font-display:swap;}
-  @font-face{font-family:"Space Mono";font-weight:700;src:url("/assets/space-mono-700-latin.woff2") format("woff2");font-display:swap;}
-  :root{
-    --pine:#2E4A3A; --pine-dark:#22382C;
-    --rust:#C8532A; --rust-dark:#A83E1E;
-    --gold:#ECA239; --cream:#F3E7CE; --paper:#FBF7EE; --card:#FFFFFF;
-    --ink:#2B2118; --ink-70:#4C4234; --ink-45:#7A6E5A; --ink-25:#B9AE97;
-    --blue:#407D92; --green:#5E8C4E; --red:#9E2B25; --sage:#7FA06B;
-    --line:#E7DFCB;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"Work Sans",-apple-system,BlinkMacSystemFont,sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:800px;margin:0 auto;padding:56px 24px 80px;}
+  @font-face{font-family:"Overpass";font-weight:700 800;src:url("/assets/overpass-latin.woff2") format("woff2");font-display:swap;}
+:root{color-scheme:light;--pine:#2E4A3A;--deep:#22382C;--rust:#C8532A;--gold:#ECA239;--blue:#407D92;--cream:#F3E7CE;--paper:#FBF7EE;--ink:#2B2118;--night:#1F1812;--sign:#0F6148}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.5 "Work Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+p{text-wrap:pretty}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{width:min(100% - 32px,1080px);margin-inline:auto;position:relative}
+main{position:relative;isolation:isolate}
+#road{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+#road>path{fill:none}
+#road .bed{stroke:var(--ink);stroke-width:46}#road .edge{stroke:var(--cream);stroke-width:37}#road .top{stroke:var(--ink);stroke-width:32}#road .dash{stroke:var(--gold);stroke-width:3.5;stroke-dasharray:17 15}
+#road .beam{opacity:0}#road.dark .beam{opacity:.5}
 
-  .kicker{
-    font-family:"Space Mono",monospace;font-size:12px;letter-spacing:3px;text-transform:uppercase;
-    color:var(--rust);margin:0 0 14px;display:flex;align-items:center;gap:10px;
-  }
-  .kicker::before{content:"";display:inline-block;width:26px;height:2px;background:var(--rust);}
-  h1.hero{
-    font-family:"Alfa Slab One",serif;font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:.5px;
-    color:var(--pine);margin:0 0 16px;text-wrap:balance;
-  }
-  .sub{font-size:17px;color:var(--ink-70);max-width:580px;margin:0 0 10px;}
-  .sub strong{color:var(--ink);}
-  .updated{font-family:"Space Mono",monospace;font-size:12px;color:var(--ink-45);margin:14px 0 0;}
+.zone{position:relative;padding:44px 0 64px}.zone>.in{z-index:4}
+.roll{position:absolute;left:0;bottom:calc(100% - 2px);width:100%;z-index:1;display:block;overflow:visible}
+.trees{position:absolute;inset:0;z-index:3;pointer-events:none}.trees svg{position:absolute;overflow:visible}
+.hills{background:var(--gold)}.pines{background:var(--pine);color:var(--cream)}
+.snow{background:var(--paper);padding-bottom:150px}.night{background:var(--night);color:var(--cream);padding-bottom:0}
+#mtn{position:relative;height:clamp(300px,36vw,460px);z-index:3}.sky{background:var(--pine)}#mtn svg{display:block;width:100%;height:100%;overflow:visible}
 
-  .timeline{margin-top:44px;position:relative;}
-  .timeline::before{
-    content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;
-    background:repeating-linear-gradient(to bottom,var(--ink-25) 0 6px,transparent 6px 12px);
-  }
-  .stage{position:relative;padding-left:52px;margin-bottom:26px;}
-  .stage:last-child{margin-bottom:0;}
-  .dot{
-    position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;
-    background:var(--paper);border:2px solid var(--pine);display:flex;align-items:center;justify-content:center;
-    font-family:"Space Mono",monospace;font-size:13px;font-weight:700;color:var(--pine);z-index:1;
-  }
-  .stage.live .dot{background:var(--pine);border-color:var(--pine);color:var(--cream);}
-  .stage.next .dot{border-color:var(--gold);color:var(--rust-dark);}
-  .stage.launch .dot{border-color:var(--rust);color:var(--rust-dark);}
-  .stage.later .dot{border-color:var(--blue);color:var(--blue);}
-  .stage.future .dot{border-color:var(--ink-25);color:var(--ink-45);}
+/* Opening: same pine, gold and rust as the home page */
+.open{background:var(--pine);color:var(--cream);position:relative;padding-bottom:clamp(170px,21vw,270px);overflow:clip}
+#dawn{position:absolute;left:0;bottom:0;width:100%;height:clamp(150px,20vw,250px)}
+.home{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;text-decoration:none}
+@media(max-width:350px){.open .home{font-size:13px}}
+h1{font:400 clamp(42px,8.4vw,92px)/.98 "Alfa Slab One",serif;color:#E0A92E;text-shadow:.035em .035em 0 var(--rust);margin:30px 0 16px}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.45;max-width:27em;margin:0}
 
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px 22px;}
-  .stage.live .card{background:var(--cream);border-color:var(--gold);}
-  .stage.next .card{border-color:var(--gold);}
+.mirror{max-width:400px;margin:0 auto}
+.mirror summary{list-style:none;cursor:pointer;display:block}.mirror summary::-webkit-details-marker{display:none}
+.mirror svg{display:block;width:100%;height:auto;margin-top:-46px;overflow:visible}
+.tap{display:flex;justify-content:center;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--gold)}
+[open] .more,.less{display:none}[open] .less{display:inline}
+.mirror[open]{max-width:none}.mirror[open] summary{max-width:400px;margin-inline:auto}
+.built{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:8px;padding:8px clamp(16px,3vw,32px) 20px;margin-top:6px}
+.built div{display:grid;grid-template-columns:clamp(84px,14vw,124px) minmax(0,1fr);gap:0 clamp(14px,3vw,30px);align-items:center;padding:14px 0;border-bottom:2px solid var(--ink)}
+.built img{width:100%;display:block;grid-row:span 2}.built h3{align-self:end}.built p{margin:3px 0 0;align-self:start;max-width:38em}.built .all{margin-top:18px;font-weight:700}
+h3{font:700 clamp(21px,2.6vw,27px)/1.15 "Zilla Slab",serif;margin:0}
 
-  .pill{
-    display:inline-block;font-family:"Space Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:1px;
-    text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:10px;
-  }
-  .stage.live .pill{background:var(--pine);color:var(--cream);}
-  .stage.next .pill{background:var(--gold);color:var(--ink);}
-  .stage.launch .pill{background:var(--rust);color:#fff;}
-  .stage.later .pill{background:var(--blue);color:#fff;}
-  .stage.future .pill{background:var(--line);color:var(--ink-70);}
+/* Each stop is the road sign it would really be */
+.stop{position:relative;padding:24px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 170px}
+.stop>div{grid-column:1}.stop.r>div{grid-column:2}
+.sign{--c:var(--sign);display:block;width:fit-content;max-width:100%;background:var(--c);color:#fff;border-radius:12px;padding:20px 24px 15px;box-shadow:inset 0 0 0 4px var(--c),inset 0 0 0 7px #fff,0 0 0 3px var(--ink);font-family:Overpass,sans-serif;position:relative}
+.sign h2{font:800 clamp(28px,3.4vw,38px)/1.05 Overpass,sans-serif;margin:0;text-wrap:balance}
+.sign small{display:block;font:800 16px/1.3 Overpass,sans-serif}
+.exit{width:100%}.exit h2{font-size:clamp(min(46px,11.5vw),6.4vw,76px);line-height:1;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.exit h2 svg{width:.72em;height:.72em;flex:none;margin-top:-.14em}
+.tab{display:table;margin:0 18px 0 auto;background:var(--sign);color:#fff;border-radius:9px 9px 0 0;padding:11px 16px 7px;font:800 17px/1 Overpass,sans-serif;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff,0 0 0 3px var(--ink)}
+.service{--c:#1D4F86}
+.miles{width:100%}.miles p{display:flex;justify-content:space-between;gap:16px;margin:8px 0 0;font:700 clamp(17px,2vw,21px)/1.25 Overpass,sans-serif}
+.scenic{--c:#5C3A20;border-radius:12px 60px 12px 12px;padding-right:52px}.night .sign{box-shadow:inset 0 0 0 4px var(--c),inset 0 0 0 7px #fff}
+.rig{display:table;max-width:100%}.rig.wide{display:block}
+.posts{height:30px;border:solid #9A8F7C;border-width:0 9px;margin:0 28px 14px}
+.about{margin:0;max-width:27em}
+.today{padding-bottom:0}.today>div{display:flex;align-items:center;gap:16px}
+.marker{flex:none;background:var(--sign);color:#fff;border-radius:7px;padding:12px 11px 8px;text-align:center;font:800 14px/1.1 Overpass,sans-serif;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 4px #fff,0 0 0 3px var(--ink)}
+.marker b{display:block;font-size:25px;line-height:1.02}
+.today p{margin:0}.today h2{font:700 27px/1.1 "Zilla Slab",serif;margin:0 0 2px}
 
-  .stage-label{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-45);margin:0 0 4px;}
-  h2.title{font-family:"Zilla Slab",serif;font-weight:700;font-size:23px;line-height:1.2;color:var(--ink);margin:0 0 8px;text-wrap:balance;}
-  .desc{font-size:15.5px;color:var(--ink-70);margin:0;}
-  .desc + .desc{margin-top:8px;}
-  .desc strong{color:var(--ink);}
-  ul.items{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px;}
-  ul.items li{font-size:15px;color:var(--ink-70);padding-left:18px;position:relative;}
-  ul.items li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ink-25);}
-  ul.items li strong{color:var(--ink);}
+.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 9%,#F3E7CE 98%,transparent),radial-gradient(1.5px 1.5px at 23% 5%,#F3E7CE 98%,transparent),radial-gradient(1.5px 1.5px at 39% 13%,#F3E7CE 98%,transparent),radial-gradient(2.5px 2.5px at 44% 4%,#ECA239 98%,transparent),radial-gradient(1.5px 1.5px at 68% 8%,#F3E7CE 98%,transparent),radial-gradient(2px 2px at 72% 21%,#F3E7CE 98%,transparent),radial-gradient(1.5px 1.5px at 93% 17%,#F3E7CE 98%,transparent),radial-gradient(1.5px 1.5px at 97% 33%,#F3E7CE 98%,transparent),radial-gradient(1.5px 1.5px at 3% 28%,#F3E7CE 98%,transparent)}
+.moon{position:absolute;right:max(20px,calc(50% - 500px));top:90px;width:clamp(64px,11vw,140px);aspect-ratio:1;border-radius:50%;background:var(--cream)}
+.tell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 90px;align-items:center;margin-top:34px}
+.board{background:#0C0A08;border:8px solid #6A6153;border-radius:5px;padding:30px 24px 22px;color:#FFB52E;text-align:center;font:800 clamp(27px,3.7vw,42px)/1.14 Overpass,sans-serif;text-transform:uppercase;margin:0}
+.tell .board{order:2}.tell p{margin:0 0 12px}.tell p:last-child{margin:0}.tell strong{color:#fff}
+footer{margin-top:56px;padding:26px 0 44px;border-top:2px solid #4A3F33;font-size:15px}
+footer b{font:400 19px "Alfa Slab One",serif}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer nav a{display:inline-flex;align-items:center;min-height:44px}footer p{margin:4px 0 0}
 
-  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
-  .tag{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--ink-45);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:3px 8px;}
-
-  .ask{margin-top:44px;border:2px solid var(--ink);border-radius:14px;padding:20px 24px 22px;background:var(--card);}
-  .ask h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:22px;color:var(--pine);margin:0 0 6px;}
-  .ask p{margin:0;font-size:15px;color:var(--ink-70);}
-  .ask ol{margin:12px 0 0;padding-left:22px;display:grid;gap:8px;font-size:15px;color:var(--ink-70);}
-  .ask ol strong{color:var(--ink);}
-
-  .note{font-family:"Space Mono",monospace;font-size:12.5px;color:var(--ink-45);margin:28px 0 0;padding-top:18px;border-top:1px dashed var(--ink-25);}
-  footer{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-45);}
-  .home{display:inline-block;font-family:"Space Mono",monospace;font-size:12px;color:var(--ink-45);text-decoration:none;margin:0 0 28px;}
-  .home:hover{color:var(--rust-dark);}
-  footer nav{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0 6px;}
-  footer a{color:var(--rust-dark);}
-  .note a, ul.items li a, .sub a, .desc a{color:var(--rust-dark);}
-  footer .wordmark{font-family:"Alfa Slab One",serif;font-size:15px;color:var(--pine);letter-spacing:.5px;}
-
-  @media (max-width:520px){
-    .wrap{padding:12px 16px 48px;}
-    .home{display:inline-flex;align-items:center;min-height:44px;margin:0 0 14px;font-size:13px;}
-    .stage{padding-left:38px;}
-    .dot{width:28px;height:28px;left:0;}
-    .timeline::before{left:13px;}
-    .card,.ask{padding:16px 16px 18px;}
-    .pill,.stage-label,.tag{font-size:12px;}
-    footer nav{gap:0 20px;margin:6px 0 2px;}
-    footer nav a{display:inline-flex;align-items:center;min-height:44px;}
-  }
+#log{display:none;color:var(--cream);background:var(--pine);min-height:100vh;padding:20px 0 60px}
+body:has(#log:target) main{display:none}#log:target{display:block}
+#log h1{margin-top:12px}#log ol{list-style:none;padding:0;margin:28px 0 0}
+#log li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:2px 20px;padding:13px 0;border-top:2px solid #456252}#log li b{color:var(--gold)}
+@media(max-width:760px){
+ .stop,.stop.r{grid-template-columns:minmax(0,1fr);gap:0;padding:18px 0 18px 64px}.stop>div,.stop.r>div{grid-column:1}
+ #road .bed{stroke-width:37}#road .edge{stroke-width:30}#road .top{stroke-width:25}#road .dash{stroke-width:3;stroke-dasharray:12 11}
+ .zone{padding:22px 0 104px}.snow{padding-bottom:120px}h1{margin:18px 0 10px}.moon{top:16px}.zone.night{padding:104px 0 0}
+ .sign{padding:18px 20px 13px}.scenic{padding-right:34px;border-top-right-radius:44px}
+ .tell{grid-template-columns:minmax(0,1fr);gap:24px}.tell .board{order:0}#log li{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<main id="top">
+ <svg id="road" aria-hidden="true"><path class="bed"/><path class="edge"/><path class="top"/><path class="dash"/>
+  <g class="car"><path class="beam" d="M-9 24L-34 104H34L9 24z" fill="#ECA239"/>
+   <g stroke="#2B2118" stroke-width="3" stroke-linejoin="round"><rect x="-14" y="-26" width="28" height="52" rx="8" fill="#C8532A"/><path d="M-9 8H9L7 16H-7zM-8-19H8V-14H-8z" fill="#F3E7CE" stroke-width="2"/></g>
+   <path d="M-4-11V5M1-11V5" stroke="#F3E7CE" stroke-width="2.6"/><path d="M6-10V4" stroke="#ECA239" stroke-width="3.4"/></g></svg>
 
-  <a class="home" href="/">← westbound.app</a>
-  <p class="kicker">The road ahead</p>
-  <h1 class="hero">Westbound Roadmap</h1>
-  <p class="sub">Where Westbound stands today, and what's coming next. Order and scope will shift as real drives, and feedback, show what matters.</p>
-  <p class="sub"><strong>Westbound is live on the <a href="https://apps.apple.com/us/app/westbound/id6802436294">App Store</a>,</strong> free for iPhone in the United States. Everything marked "Built" below is in the app today.</p>
-  <p class="updated">Updated December 5, 2026 · Westbound 1.0.1 is on the App Store</p>
-
-  <div class="timeline">
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Built</span>
-        <p class="stage-label">The core app</p>
-        <h2 class="title">Track the drive, earn the stickers</h2>
-        <p class="desc">Tap <strong>Start</strong> when you head out and <strong>Stop</strong> when you're through. Westbound matches your route against <strong>12 segments</strong>: I-70 from C-470 to Vail, plus Clear Creek Canyon from Golden and the spurs to Winter Park (Berthoud Pass), A-Basin (Loveland Pass), Keystone and Breckenridge. Finish segments in either direction to earn stickers for the passes you run, the streaks you keep and the hours you put in: <strong>43 stickers and 9 Summits</strong> to chase. No account needed.</p>
-        <div class="tag-row">
-          <span class="tag">12 segments</span>
-          <span class="tag">43 stickers + 9 Summits</span>
-          <span class="tag">works offline</span>
-          <span class="tag">no account</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Built</span>
-        <p class="stage-label">Auto-start</p>
-        <h2 class="title">A backup for when you forget to tap Start</h2>
-        <p class="desc">With "Always" location on, Westbound watches for you entering the corridor at its main on-ramps and starts the drive itself. It ends the way any drive does, once you've stopped driving for a while. <strong>It's a safety net, not a replacement:</strong> it can start late or miss a drive, so tapping Start is still the surest way to log one.</p>
-        <div class="tag-row">
-          <span class="tag">opt-in</span>
-          <span class="tag">tap Start still wins</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Built</span>
-        <p class="stage-label">Build 1.0 (3)</p>
-        <h2 class="title">Never lose a drive</h2>
-        <p class="desc">If Westbound crashes or gets force-closed mid-drive, your route is saved as you go and offered back the next time you open the app. Finish it or throw it away. And if you forget to tap Stop, Westbound ends the drive on its own after you've been parked a while, at the point you actually stopped moving.</p>
-        <div class="tag-row">
-          <span class="tag">crash recovery</span>
-          <span class="tag">forgot to tap Stop</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Built</span>
-        <p class="stage-label">Build 1.0 (4)</p>
-        <h2 class="title">Real Summit art, and a streak you can trust</h2>
-        <ul class="items">
-          <li><strong>The nine Summits are finished die-cut seals</strong> that change as you climb each one's tiers.</li>
-          <li><strong>Streaks no longer reset every Monday.</strong> A week now counts only if you finish a segment in it, so your streak may read shorter than before.</li>
-          <li><strong>Saving a drive is faster,</strong> most noticeably on long ones.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Built</span>
-        <p class="stage-label">Build 1.0 (5)</p>
-        <h2 class="title">Auto-start at the resort end, and a save you can see</h2>
-        <ul class="items">
-          <li><strong>Auto-start now covers the drive out of Winter Park, Arapahoe Basin and Keystone.</strong> A drive home from Winter Park didn't auto-start, so Berthoud Pass didn't count. It's still a backup, so tap Start when you leave the lot.</li>
-          <li><strong>Tapping Stop shows a progress bar right away,</strong> with a percentage and a rough time left. Long drives still take a while to save; now you can see it working.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Built</span>
-        <p class="stage-label">Build 1.0 (6)</p>
-        <h2 class="title">Drive logic overhaul: only the time you're actually driving</h2>
-        <p class="desc">One test drive, with an afternoon hike in the middle, came back as an unfinished drive, then as more than 11 hours of "traffic delay" on a five-hour recording. This build changes how a drive is timed so that can't happen again.</p>
-        <ul class="items">
-          <li><strong>Only moving time counts.</strong> Stop for 3 minutes or more, for gas, lunch, a hike or even a full closure, and the clock pauses until you're rolling again. Short traffic stops still count.</li>
-          <li><strong>Out and back counts twice.</strong> Every time you drive a segment end to end is its own segment drive, in the direction you drove it, timed on its own.</li>
-          <li><strong>Forgot to tap Stop?</strong> The drive ends after 45 minutes without driving, or 2 hours if you're stuck on I-70. Walking around no longer keeps it going, and the "Drive saved" notice arrives instead of an "Unfinished drive" prompt later.</li>
-          <li><strong>Export this drive.</strong> Send any drive's full route from its trip screen, so we can see exactly what happened when one scores strangely.</li>
-          <li><strong>A tighter corridor and a better A-Basin start.</strong> You'll need to be within 150 m of the road (it was 250 m), and the A-Basin auto-start moves about 2 km up US-6, off the parking lot.</li>
-          <li><strong>Personal Worst waits for a few drives,</strong> and Time Served shows its level in hours.</li>
-        </ul>
-        <p class="desc" style="margin-top:12px"><strong>Heads-up:</strong> the first time you open it, every drive you've already logged is re-scored under the new rules. Stickers that came from sitting still (Five-Hour Corridor, Parking Lot, Time Served, Personal Worst) may disappear, and round trips may pick up direction credit they missed. A small banner shows the progress.</p>
-        <div class="tag-row">
-          <span class="tag">moving time only</span>
-          <span class="tag">out and back = 2</span>
-          <span class="tag">export a drive</span>
-          <span class="tag">your history re-scored</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Built</span>
-        <p class="stage-label">Build 1.0 (7)</p>
-        <h2 class="title">Copper counts now</h2>
-        <p class="desc">Drives to and from Copper never counted Dillon to Copper: the segment ended partway up Vail Pass, so only drivers going on to Vail could finish it.</p>
-        <ul class="items">
-          <li><strong>Dillon to Copper now ends just north of the Copper exit,</strong> where every drive to or from Copper passes. Its normal time drops from 9 to 8 minutes.</li>
-          <li><strong>Auto-start now covers the drive out of Copper toward Denver.</strong> The zone sits on I-70, well clear of the lots, the village and the gas station, so a ski day or a coffee run shouldn't start a drive. Leaving Copper toward Vail, tap Start.</li>
-          <li><strong>Floyd Hill follows the road through Hidden Valley,</strong> not the new alignment that's still being built there.</li>
-          <li><strong>The big "Closest to earning" Summit opens when you tap it,</strong> and the app stays upright on iPhone.</li>
-        </ul>
-        <p class="desc" style="margin-top:12px"><strong>Heads-up:</strong> your drives are re-scored once more when you first open it, so Copper drives you were missing should appear.</p>
-        <div class="tag-row">
-          <span class="tag">Copper counts</span>
-          <span class="tag">auto-start out of Copper</span>
-          <span class="tag">your history re-scored</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Built</span>
-        <p class="stage-label">Build 1.0 (8)</p>
-        <h2 class="title">Every sticker gets its own art</h2>
-        <p class="desc">The 43 stickers in the sticker book were plain coloured circles with an icon. Now each one is a real die-cut sticker with its own picture, in the same style as the Summit seals.</p>
-        <ul class="items">
-          <li><strong>Earned stickers show in full colour.</strong> The ones you're still chasing show in grey, so you can see what's out there.</li>
-          <li><strong>Tap any sticker</strong> for the big version on its own page.</li>
-          <li><strong>A drive's sticker list shows each sticker's picture,</strong> and Summit seals there now go by their real names.</li>
-        </ul>
-        <div class="tag-row">
-          <span class="tag">sticker art</span>
-          <span class="tag">all 43</span>
-          <span class="tag">grey until earned</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Built</span>
-        <p class="stage-label">Build 1.0 (9)</p>
-        <h2 class="title">Ready for the foldable iPhone, and drives that open instantly</h2>
-        <ul class="items">
-          <li><strong>Westbound fits both screens of the new foldable iPhone.</strong> Closed, or open and turned sideways, the tabs move into the strip down the right side, like the phone's own apps. Open and upright, they stay along the bottom. Page headers clear the rounded corners, the sticker book gets more columns, and "Closest to earning" sits beside its progress.</li>
-          <li><strong>Past drives open the moment you tap them,</strong> even a five-hour one. The map shows a "Loading route" placeholder for a beat while the route draws, instead of the app freezing.</li>
-          <li><strong>A drive keeps the same name every time,</strong> and drives home from Keystone or up to A-Basin are no longer called a round trip.</li>
-          <li><strong>Direction stickers only count I-70.</strong> The roads to Keystone and A-Basin head east toward the resorts, so they were counting backwards: a Friday drive home from Keystone could earn Friday Flight. Rush Hour Trifecta now needs a Ski Saturday in ski season.</li>
-        </ul>
-        <p class="desc" style="margin-top:12px"><strong>Heads-up:</strong> your stickers were recounted when you updated, so you may have lost Friday Flight, Sunday Scaries, Ski Saturday or Rush Hour Trifecta, or seen a Due West or Homeward Bound tier drop. Every drive is still there.</p>
-        <div class="tag-row">
-          <span class="tag">foldable iPhone</span>
-          <span class="tag">tabs on the side</span>
-          <span class="tag">instant past drives</span>
-          <span class="tag">stickers recounted</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Built</span>
-        <p class="stage-label">Build 1.0 (10)</p>
-        <h2 class="title">A privacy policy, a support page, and a home on the web</h2>
-        <ul class="items">
-          <li><strong>Westbound has a website,</strong> westbound.app, with a plain-English <a href="/privacy/">privacy policy</a> and a <a href="/support/">support page</a>. Both are linked from Settings in the app.</li>
-          <li><strong>Questions or problems</strong> go to support@westbound.app, read by a person.</li>
-          <li><strong>The Stats tab works out its numbers once,</strong> so it stays quick with a long drive history.</li>
-        </ul>
-        <div class="tag-row">
-          <span class="tag">privacy policy</span>
-          <span class="tag">support page</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Live</span>
-        <p class="stage-label">On the App Store</p>
-        <h2 class="title">Westbound 1.0 is out</h2>
-        <p class="desc">Westbound 1.0 went live on November 4, 2026: free for iPhone, in the United States. <a href="https://apps.apple.com/us/app/westbound/id6802436294">Get it on the App Store</a>.</p>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Live</span>
-        <p class="stage-label">Build 1.0.1 (11)</p>
-        <h2 class="title">Faster saves, and safer updates</h2>
-        <ul class="items">
-          <li><strong>Long drives save in a second or two.</strong> Tapping Stop after a full day on I-70 used to mean a long wait on the progress screen. The longer the drive, the worse it got.</li>
-          <li><strong>Your drives carry a version label,</strong> so future updates can change how they're stored without risking a crash or losing anything.</li>
-        </ul>
-        <p class="desc">On the App Store in Westbound 1.0.1.</p>
-        <div class="tag-row">
-          <span class="tag">faster saves</span>
-          <span class="tag">safer updates</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Live</span>
-        <p class="stage-label">Build 1.0.1 (12)</p>
-        <h2 class="title">Back up your drives to a file</h2>
-        <ul class="items">
-          <li><strong>Save every drive to one file</strong> and restore it on another iPhone, from <em>Settings ▸ Drive data</em>. No account, and nothing is sent to us. An iPhone transfer or iCloud backup should already bring your drives along; this is for when it doesn't.</li>
-          <li><strong>Restoring only adds.</strong> Drives already on your phone stay as they are, and a drive you deleted stays deleted.</li>
-          <li><strong>Deleting a drive takes away the stickers only it earned right away,</strong> instead of after your next drive.</li>
-        </ul>
-        <p class="desc">On the App Store in Westbound 1.0.1.</p>
-        <div class="tag-row">
-          <span class="tag">backup file</span>
-          <span class="tag">nothing sent to us</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage live">
-      <div class="dot">✓</div>
-      <div class="card">
-        <span class="pill">Live</span>
-        <p class="stage-label">Build 1.0.1 (13)</p>
-        <h2 class="title">Fairer scoring on Berthoud and at gas stops</h2>
-        <ul class="items">
-          <li><strong>Berthoud Pass counts on a slow day.</strong> Our map line cut across the big hairpin west of Empire, so a slow trip around it (snow, a plow, a truck ahead) could keep Berthoud from counting. The line now follows the real road.</li>
-          <li><strong>A stop at an exit no longer adds fake traffic time.</strong> Stopping for gas or food where two segments meet, like Idaho Springs, used to count pulling in and the drive-thru as driving in both segments. Now the stop counts in neither.</li>
-          <li><strong>Your saved drives are re-checked once</strong> under the new rules the first time you open it. Times may drop a little; no drive loses a segment it already had.</li>
-        </ul>
-        <p class="desc">Found on our own drives to Winter Park. On the App Store in Westbound 1.0.1.</p>
-        <div class="tag-row">
-          <span class="tag">Berthoud Pass</span>
-          <span class="tag">fairer times</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage next">
-      <div class="dot">1</div>
-      <div class="card">
-        <span class="pill">Up next</span>
-        <p class="stage-label">Phase 2 — Friends</p>
-        <h2 class="title">See how you stack up</h2>
-        <p class="desc">An optional account, then add friends and see how your streaks and completions stack up against people you actually know. <strong>Your routes stay on your phone:</strong> friends see your totals, never where you drove.</p>
-      </div>
-    </div>
-
-    <div class="stage later">
-      <div class="dot">2</div>
-      <div class="card">
-        <span class="pill">Coming later</span>
-        <p class="stage-label">After Friends</p>
-        <h2 class="title">Online backup</h2>
-        <p class="desc">An opt-in switch that backs up your drives online, so they follow you to a new phone without a file. It will ask first, and nothing changes until you turn it on.</p>
-      </div>
-    </div>
-
-    <div class="stage later">
-      <div class="dot">3</div>
-      <div class="card">
-        <span class="pill">Further out</span>
-        <p class="stage-label">Phase 3 — New roads</p>
-        <h2 class="title">Beyond I-70, starting with Salt Lake City</h2>
-        <p class="desc">Westbound is built around Colorado's I-70 today. <strong>Salt Lake City is the next place we plan to map,</strong> with its own segments to drive. It's a ways off yet, so no dates.</p>
-        <div class="tag-row">
-          <span class="tag">Salt Lake City next</span>
-          <span class="tag">no date yet</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage future">
-      <div class="dot">4</div>
-      <div class="card">
-        <span class="pill">On the horizon</span>
-        <p class="stage-label">Future</p>
-        <h2 class="title">Bigger board, bigger map</h2>
-        <p class="desc">Leaderboards across every Westbound driver. More segments on the corridor. Maybe printed Summit stickers you can put on the car one day, and maybe more platforms. None of these are promises yet.</p>
-        <div class="tag-row">
-          <span class="tag">global leaderboards</span>
-          <span class="tag">more segments</span>
-          <span class="tag">printed Summits?</span>
-        </div>
-      </div>
-    </div>
-
+ <header class="open"><svg id="dawn" aria-hidden="true"></svg>
+  <div class="in" style="z-index:3">
+   <a class="home" href="/">← westbound.app</a>
+   <details class="mirror"><summary>
+     <svg viewBox="0 0 400 160" role="img" aria-label="Rearview mirror: objects in mirror are already in the app">
+      <defs><clipPath id="g"><path d="M42 56H358Q378 56 376 78L370 118Q366 140 342 140H58Q34 140 30 118L24 78Q22 56 42 56z"/></clipPath></defs>
+      <path d="M190 0H210V50H190z" fill="#2B2118" stroke="#F3E7CE" stroke-width="5"/>
+      <path d="M40 46H360Q390 46 387 78L380 122Q375 150 344 150H56Q25 150 20 122L13 78Q10 46 40 46z" fill="#2B2118" stroke="#F3E7CE" stroke-width="5"/>
+      <g clip-path="url(#g)"><path fill="#407D92" d="M0 50H400V150H0z"/><g stroke="#2B2118" stroke-width="3" stroke-linejoin="round"><path fill="#ECA239" d="M20 124L92 66L164 124z"/><path fill="#C8532A" d="M232 124L312 68L392 124z"/><path fill="#F3E7CE" d="M292 82L312 68L332 82L322 86L312 80L302 88zM74 80L92 66L111 81L101 85L91 78L83 86z"/><path fill="#2E4A3A" d="M0 112Q90 98 200 108T400 106V150H0z"/></g><path fill="#2B2118" d="M196 107H204L250 150H150z"/></g>
+      <path d="M22 113H378L374 130Q366 141 342 141H58Q34 141 26 130z" fill="#2B2118"/>
+      <text x="200" y="131" text-anchor="middle" fill="#F3E7CE" font-family="Overpass,sans-serif" font-weight="700" font-size="14.500">Objects in mirror are already in the app</text></svg>
+     <span class="tap"><span class="more">See what's already built</span><span class="less">Close the list</span></span></summary>
+    <div class="built">
+     <div><img src="/assets/stickers/due_west.svg" alt=""><h3>Track the drive</h3><p>12 segments so far, on I&#8209;70 in Colorado and the roads to its resorts. Tap Start, or let auto-start catch the ones you forget. No account, no signal needed.</p></div>
+     <div><img src="/assets/stickers/three_pass_club.svg" alt=""><h3>Stickers and Summits</h3><p>43 stickers and nine Summits to earn, and a weekly streak to keep alive.</p></div>
+     <div><img src="/assets/stickers/parking_lot.svg" alt=""><h3>Fair timing</h3><p>The clock pauses for gas, lunch and full closures. Out and back counts twice.</p></div>
+     <div><img src="/assets/stickers/whiteout_warrior.svg" alt=""><h3>Your drives are safe</h3><p>A crash won't lose your route, long drives save in seconds, and you can back everything up to a file.</p></div>
+     <p class="all"><a href="#log">Read the logbook, release by release</a></p>
+    </div></details>
+   <h1>Westbound Roadmap</h1>
+   <p class="lead">What's coming to the app, in the order we expect to get to it.</p>
   </div>
+ </header>
 
-  <section class="ask" aria-labelledby="ask-h">
-    <h2 id="ask-h">Driving with Westbound? Tell us</h2>
-    <p>These answers come only from real drives.</p>
-    <ol>
-      <li><strong>Testing 1.0.1 (13)?</strong> Drive Berthoud on a slow day, or stop for gas at Idaho Springs or Silverthorne mid-drive. Did every segment count, and do the times match your actual driving?</li>
-      <li><strong>Testing 1.0.1 (12)?</strong> Save a backup file from <em>Settings ▸ Drive data</em>. If you're up for it, delete the app, reinstall it from TestFlight and restore the file. Did every drive, sticker and Stats number come back the same?</li>
-      <li><strong>Testing 1.0.1?</strong> After updating, is every past drive and sticker still there? And after a drive of an hour or more, roughly how long did the save take?</li>
-      <li><strong>Moved to a new iPhone lately?</strong> Did your drives come along with the transfer or iCloud backup?</li>
-      <li><strong>Read the privacy policy and support page</strong> (Settings ▸ About). Is anything unclear, or different from what the app actually does?</li>
-      <li><strong>Have the new foldable iPhone?</strong> Fold, unfold and turn it on each tab and on a past drive. Do the tabs move into the strip on the right side and back to the bottom, and does anything sit under that strip or in a corner? Screenshots help.</li>
-      <li><strong>Lost a sticker in the 1.0 (9) recount that you think you earned?</strong> Tap <em>Export this drive</em> on the drive and send us the files.</li>
-      <li><strong>Open the Stickers tab.</strong> Does every sticker show a picture, and does the big version look sharp when you tap one? Screenshot anything blank or blurry.</li>
-      <li><strong>After updating, open a few of your old drives.</strong> Do the times and stickers look right? If one looks wrong, tap <em>Export this drive</em> and send us the files.</li>
-      <li><strong>Leaving Copper toward Denver without tapping Start?</strong> Tell us if the drive started on its own and whether Dillon to Copper counted. And after a day at Copper, was there a drive in your history you didn't take?</li>
-      <li><strong>Forgot to tap Stop?</strong> Did the drive end by itself and send a "Drive saved" notice, without a Recovered tag later?</li>
-      <li><strong>Leaving A-Basin over Loveland Pass without tapping Start?</strong> Tell us if the drive started on its own and whether Loveland Pass counted.</li>
-      <li><strong>Leaving Winter Park or Keystone without tapping Start?</strong> Same question for Berthoud Pass or Dillon to Keystone.</li>
-      <li><strong>Did a recording run all day on a ski day?</strong> Skiing can be fast enough to look like driving, so tap Stop when you reach the lot.</li>
-    </ol>
-  </section>
+ <section class="zone hills"><svg class="roll" data-f="#ECA239" data-h=".055" data-p="1.2"></svg><div class="trees" data-k="0" data-n="9"></div><div class="in">
+  <div class="stop today" data-s="-1"><div><span class="marker">MILE<b>1</b><b>0</b><b>1</b></span><div><h2>You are here</h2><p>Westbound 1.0.1 is on the <a href="https://apps.apple.com/us/app/westbound/id6802436294">App Store</a></p></div></div></div>
+  <div class="stop r" data-s="1"><div><div class="rig wide"><span class="tab">Next exit</span><div class="sign exit"><h2>Friends<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 35L30 10M12 7H33V28" fill="none" stroke="#fff" stroke-width="7.500"/></svg></h2></div><div class="posts"></div></div>
+   <p class="about">Add the people you actually drive with and compare streaks and completions. The account is optional, and your routes stay on your phone. Friends see your totals, never where you drove.</p></div></div>
+ </div></section>
 
-  <p class="note">Missing something you'd want to see? Email <a href="mailto:support@westbound.app">support@westbound.app</a>. This list moves.</p>
+ <section class="zone pines"><svg class="roll" data-f="#2E4A3A" data-h=".07" data-p="3.4"></svg><div class="trees" data-k="1" data-n="26"></div><div class="in">
+  <div class="stop" data-s="-1"><div><div class="rig"><div class="sign service"><small>A few exits up</small><h2>Online backup</h2></div><div class="posts"></div></div>
+   <p class="about">Turn it on and your drives follow you to a new phone, with no file to move yourself. It's off until you say so.</p></div></div>
+ </div></section>
 
-  <footer>
-    <div class="wordmark">Westbound</div>
-    <nav>
-      <a href="/">Home</a>
-      <a href="https://apps.apple.com/us/app/westbound/id6802436294">App Store</a>
-      <a href="/privacy/">Privacy Policy</a>
-      <a href="/support/">Support</a>
-    </nav>
-    Made in Colorado, for the drive. © 2026 Kaleb Parker
-  </footer>
+ <div class="sky"><div id="mtn" aria-hidden="true"></div></div>
 
-</div>
+ <section class="zone snow"><div class="trees" data-k="2" data-n="15"></div><div class="in">
+  <div class="stop r" data-s="1"><div><div class="rig wide"><div class="sign miles"><h2>More mountains</h2><p><span>Salt Lake City</span><span>Long haul</span></p></div><div class="posts"></div></div>
+   <p class="about">Westbound started on Colorado's I&#8209;70. Salt Lake City is the next place we plan to map, with its own segments to drive. It's a ways off, so no dates yet.</p></div></div>
+ </div></section>
+
+ <section class="zone night" data-dark><svg class="roll" data-f="#1F1812" data-h=".06" data-p="5.1"></svg><div class="stars"></div><div class="moon"></div><div class="in">
+  <div class="stop" data-s="-1"><div><div class="rig"><div class="sign scenic"><small>Scenic overlook</small><h2>Bigger board, bigger map</h2></div><div class="posts"></div></div>
+   <p class="about">Things we'd like to do someday: a leaderboard for every Westbound driver, more segments on the roads we already cover, printed Summit stickers for your car, maybe more platforms.</p></div></div>
+  <div class="tell" id="end"><h2 class="board">How was<br>your drive?</h2><div>
+   <p><strong>Did every segment count?</strong> Slow days over a pass and gas stops mid-drive are the ones we most want to hear about.</p>
+   <p><strong>Moved to a new iPhone?</strong> Tell us if your drives came along.</p>
+   <p><strong>Want something that isn't here?</strong> Ask for it: <a href="mailto:support@westbound.app">support@westbound.app</a></p></div></div>
+  <footer><b>Westbound</b><nav><a href="/">Home</a><a href="https://apps.apple.com/us/app/westbound/id6802436294">App Store</a><a href="/privacy/">Privacy Policy</a><a href="/support/">Support</a></nav><p>Made in Colorado, for the drive. © 2026 Kaleb Parker</p></footer>
+ </div></section>
+</main>
+
+<section id="log"><div class="in"><a class="home" href="#top">← Back to the road</a><h1>Logbook</h1><p class="lead">Everything already in the app, newest first.</p><ol>
+<li><b>1.0.1 (13)</b>Fairer scoring on Berthoud and at gas stops</li><li><b>1.0.1 (12)</b>Back up your drives to a file</li><li><b>1.0.1 (11)</b>Faster saves, and safer updates</li><li><b>1.0</b>On the App Store, November 4, 2026</li><li><b>1.0 (10)</b>A privacy policy, a support page, and a home on the web</li><li><b>1.0 (9)</b>Ready for the foldable iPhone, and drives that open instantly</li><li><b>1.0 (8)</b>Every sticker gets its own art</li><li><b>1.0 (7)</b>Copper counts now</li><li><b>1.0 (6)</b>Only the time you're actually driving</li><li><b>1.0 (5)</b>Auto-start at the resort end, and a save you can see</li><li><b>1.0 (4)</b>Real Summit art, and a streak you can trust</li><li><b>1.0 (3)</b>Never lose a drive</li></ol></div></section>
+
+<script>{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const main=$('main'),svg=$('#road'),lines=$$('#road>path'),car=$('.car'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const INK='#2B2118',CREAM='#F3E7CE';
+let total=0,first=0,last=0,dark=[];
+const at=el=>{const m=main.getBoundingClientRect(),r=el.getBoundingClientRect();return{x:r.left-m.left,r:r.right-m.left,y:r.top-m.top,h:r.height,b:r.bottom-m.top}};
+const line=`stroke="${INK}" stroke-linejoin="round" stroke-width=`;
+
+// Rolling ground: height above the section at x
+const rise=(x,w,h,p)=>h*(.55+.3*Math.sin(x/w*4.2+p)+.15*Math.sin(x/w*9.5+p*2));
+function roll(w,h,p,floor){let d=`M-9 ${floor}`;for(let x=-9;x<=w+18;x+=18)d+=`L${x} ${(floor-rise(x,w,h,p)).toFixed(1)}`;return d+`L${w+18} ${floor}`}
+
+// A peak drawn like the Three-Pass Club sticker: outline, dark side, snow cap
+function peak(cx,half,h,base,fill,cap=.27){
+ const top=base-h,L=t=>[cx-half*t,top+h*t],R=t=>[cx+half*t,top+h*t],q=half*cap;
+ return`<path fill="${fill}" d="M${cx-half} ${base}L${cx} ${top}L${cx+half} ${base}z"/><path fill="${INK}" opacity=".2" d="M${cx} ${top}L${cx+half} ${base}H${cx+half*.12}L${cx-half*.06} ${top+h*.6}z"/>
+ <path fill="none" ${line}"4" d="M${cx-half} ${base}L${cx} ${top}L${cx+half} ${base}"/>
+ <path fill="${CREAM}" ${line}"4" d="M${L(cap)}L${cx} ${top}L${R(cap*1.15)}L${cx+q*.55} ${top+h*cap*.92}L${cx+q*.2} ${top+h*cap*1.3}L${cx-q*.2} ${top+h*cap*.85}L${cx-q*.6} ${top+h*cap*1.22}z"/>`}
+
+function draw(){
+ const w=main.clientWidth;if(!w)return;
+ const small=w<=760,mid=small?37:w/2,swing=small?8:Math.min(150,w*.12);
+ // Sunrise
+ {const D=$('#dawn'),H=D.clientHeight,s=small?46:Math.min(100,w*.075),sx=small?w*.76:w*.77;
+  D.innerHTML=`<circle cx="${sx}" cy="${H*.5}" r="${s}" fill="#ECA239" ${line}"4"/><path d="${roll(w,H*.62,2.6,H)}V${H+9}H-9z" fill="#407D92" ${line}"4"/><path d="${roll(w,H*.46,4.4,H)}V${H+9}H-9z" fill="#C8532A" ${line}"4"/>`}
+ for(const r of $$('.roll')){const h=Math.max(46,w*r.dataset.h);r.style.height=h+'px';r.innerHTML=`<path d="${roll(w,h,+r.dataset.p,h+4)}z" fill="${r.dataset.f}"/><path d="${roll(w,h,+r.dataset.p,h+4).replace(/^M\S+ \S+?L/,'M').replace(/L[^L]*$/,'')}" fill="none" ${line}"4"/>`}
+ // The mountain the road goes under
+ const M=$('#mtn'),mh=M.clientHeight,a=small?25:44,ah=small?48:84;
+ M.innerHTML=`<svg>${small?peak(w*.96,w*.62,mh*.66,mh,'#ECA239')+peak(w*.54,w*.6,mh*.97,mh,'#407D92')+peak(w*.1,w*.58,mh*.62,mh,'#C8532A'):peak(w*.2,w*.31,mh*.7,mh,'#ECA239')+peak(w*.81,w*.32,mh*.76,mh,'#C8532A')+peak(w*.5,w*.33,mh*.97,mh,'#407D92')}
+  <path d="M${mid-a} ${mh}V${mh-ah+a}A${a} ${a} 0 0 1 ${mid+a} ${mh-ah+a}V${mh}" fill="${INK}" stroke="${INK}" stroke-width="${small?17:26}"/><path d="M${mid-a} ${mh}V${mh-ah+a}A${a} ${a} 0 0 1 ${mid+a} ${mh-ah+a}V${mh}" fill="${INK}" stroke="${CREAM}" stroke-width="${small?9:16}"/>
+  <path d="M-9 ${mh}H${mid-a}M${mid+a} ${mh}H${w+9}" ${line}"4"/></svg>`;
+ // Road: bends away from each sign, straight through the mountain
+ const pts=[],m=at(M);
+ for(const s of $$('.stop')){const p=at(s);if(s.matches('.today'))continue;pts.push([mid-s.dataset.s*swing,p.y+p.h/2])}
+ const dip=small?mid:w*.615;pts.push([dip,m.y+mh*(small?.5:.36)],[mid,m.b-8],[mid,m.b+34]);pts.sort((p,q)=>p[1]-q[1]);
+ const z=at($('.hills')),hr=$('.roll'),x0=small?mid+10:mid+swing*1.6,h0=Math.max(46,w*hr.dataset.h);
+ pts.unshift([x0,z.y-rise(x0,w,h0,+hr.dataset.p)+1]);
+ first=at($('.today')).y+at($('.today')).h/2;const e=at($('.board'));last=e.y-34;pts.push([small?mid:(e.x+e.r)/2,e.y+4]);
+ let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const[p,b]=pts[i-1],[x,y]=pts[i],c=(b+y)/2;d+=`C${p} ${c} ${x} ${c} ${x} ${y}`}
+ lines.forEach(l=>l.setAttribute('d',d));total=lines[0].getTotalLength();
+ dark=$$('[data-dark]').map(at);
+ $$('.trees').forEach(f=>plant(f,small));drive();
+}
+const pointAt=y=>{let a=0,b=total;for(let i=0;i<18;i++){const m=(a+b)/2;lines[0].getPointAtLength(m).y<y?a=m:b=m}return a};
+
+// Trees stand in open ground: clear of the road, the signs and each other
+const PINE=['M20 2L31 20H26L35 36H29L39 53H1L11 36H5L14 20H9z','M20 2L28 17H25L32 30H27L35 43H30L38 55H2L10 43H5L13 30H8L15 17H12z'];
+const SNOW='M20 2L31 20L25 18L20 23L14 18L9 20zM11 36L16 33L21 38L26 33L35 36L26 25H14z';
+function plant(f,small){
+ const z=at(f),W=f.clientWidth,k=+f.dataset.k,got=[],nx=f.closest('.zone').nextElementSibling?.querySelector('.roll'),low=nx?nx.clientHeight*.92:14,no=$$('.stop>div').map(at);let r=k*977+31;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+ for(let i=0;i<700&&got.length<(small?Math.ceil(f.dataset.n/3):+f.dataset.n);i++){
+  const s=(small?24:38)+rnd()*(small?12:30),h=s*1.55,x=rnd()*(W-s),y=rnd()*(z.h-h-low),Y=z.y+y;
+  if(no.some(n=>x<n.r+16&&x+s>n.x-16&&Y<n.b+14&&Y+h>n.y-14))continue;
+  if([0,.5,1].some(t=>{const p=lines[0].getPointAtLength(pointAt(Y+h*t));return x<p.x+44&&x+s>p.x-44}))continue;
+  if(got.some(g=>x<g.x+g.s*.95&&x+s*.95>g.x&&y<g.y+g.h*1.02&&y+h*1.02>g.y))continue;
+  got.push({x,y,s,h})}
+ got.sort((a,b)=>a.y-b.y);
+ f.innerHTML=got.map((g,i)=>`<svg style="left:${g.x}px;top:${g.y}px" width="${g.s}" height="${g.h}" viewBox="0 0 40 62"><path d="M17 50H23V61H17z" fill="#C8532A" ${line}"2.500"/><path d="${PINE[k==2?0:i%2]}" fill="${k==1?'#5E8C4E':'#2E4A3A'}" ${line}"3"/>${k==2?`<path d="${SNOW}" fill="${CREAM}" ${line}"2"/>`:''}</svg>`).join('')}
+
+function drive(){
+ if(!total)return;
+ const y=still.matches?first:Math.max(first,Math.min(last,innerHeight*.5-main.getBoundingClientRect().top));
+ const a=pointAt(y),p=lines[0].getPointAtLength(a),q=lines[0].getPointAtLength(Math.min(total,a+3)),deg=Math.atan2(q.y-p.y,q.x-p.x)*57.3-90;
+ car.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${deg}) scale(${main.clientWidth<=760?.72:1})`);
+ svg.classList.toggle('dark',dark.some(z=>p.y>z.y-40&&p.y<z.b));
+}
+let queued=false;
+addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;drive()})}},{passive:true});
+const ro=new ResizeObserver(draw);ro.observe(main);
+document.fonts?.ready.then(draw);draw();
+}</script>
 </body>
 </html>
